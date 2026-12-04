@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Celine 🎂</title>
+<meta property="og:title" content="Happy Birthday Celine 🎂">
+<meta property="og:description" content="Für dich: Kerzen auspusten nicht vergessen!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Pacifico&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#130a26}
+html,body{min-height:100%}
+body{
+  font-family:'Fredoka',system-ui,sans-serif;color:#fff;
+  background:radial-gradient(circle at 50% -10%,#6a2f9a 0%,#2b1449 55%,#130a26 100%) fixed;
+  min-height:100vh;overflow-x:hidden;display:flex;justify-content:center;
+  padding:30px 16px 210px;
+}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+#flash{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0}
+#flash.on{animation:blau 1.8s ease-in-out infinite alternate}
+@keyframes blau{
+  0%{opacity:1;box-shadow:inset 90px 0 120px -40px rgba(40,120,255,.85)}
+  50%{opacity:1;box-shadow:inset -90px 0 120px -40px rgba(40,120,255,.85)}
+}
+.card{position:relative;z-index:2;width:100%;max-width:440px;text-align:center}
+.hb{font-size:clamp(28px,8vw,40px);font-weight:700;letter-spacing:1px;color:#ffd6ec;text-shadow:0 0 18px #ff4f8b}
+.name{
+  font-family:'Pacifico',cursive;font-size:clamp(60px,18vw,92px);line-height:1.25;
+  background:linear-gradient(90deg,#ffd60a,#ff4f8b,#7fd6ff,#ffd60a);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 6s linear infinite;filter:drop-shadow(0 4px 14px rgba(255,79,139,.45));
+}
+@keyframes shine{to{background-position:300% 0}}
+.age{font-size:18px;color:#d9c6f5;margin-top:-4px}
+.stage{position:relative;width:min(360px,94vw);margin:14px auto 2px}
+#mini{position:absolute;left:-2%;bottom:4px;width:31%;z-index:3;transform-origin:50% 100%}
+#mini svg{display:block;width:100%;height:auto;overflow:visible}
+#mini.blow svg{animation:lean .7s ease-in-out}
+@keyframes lean{40%,80%{transform:rotate(6deg) translateX(4px)}}
+#mini.cheer svg{animation:hop .5s cubic-bezier(.3,1.4,.5,1) 3}
+@keyframes hop{40%{transform:translateY(-22%) scale(.95,1.08)}80%{transform:scale(1.06,.94)}}
+.wind{position:absolute;left:70%;top:18%;font-size:28px;opacity:0;pointer-events:none}
+#mini.blow .wind{animation:wind .7s ease-out}
+@keyframes wind{0%{opacity:0;transform:translateX(0) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translateX(90px) scale(1.3)}}
+.cake{width:76%;margin:0 0 0 24%;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:visible}
+.flame{transform-box:fill-box;transform-origin:center bottom;animation:flicker .14s infinite alternate;transition:opacity .25s}
+.glow{animation:glow 1.2s infinite alternate;transition:opacity .25s}
+@keyframes flicker{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.12) rotate(3deg)}}
+@keyframes glow{from{opacity:.25}to{opacity:.45}}
+.out .flame,.out .glow{opacity:0;animation:none}
+.hint{font-size:17px;color:#ffe9a8;animation:pulse 1.6s infinite;min-height:24px}
+@keyframes pulse{50%{opacity:.45}}
+.message{
+  max-height:0;opacity:0;overflow:hidden;transition:max-height 1.4s ease,opacity 1.4s ease,padding .6s,margin .6s;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:22px;
+  padding:0 22px;text-align:left;line-height:1.6;font-size:17px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.message.show{max-height:1000px;opacity:1;padding:20px 22px;margin-top:14px}
+.message p+p{margin-top:10px}
+.polaroid{background:#fff;padding:10px 10px 6px;border-radius:4px;width:min(260px,80%);margin:4px auto 18px;transform:rotate(-3deg);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 30%}
+.polaroid figcaption{font-family:'Pacifico',cursive;color:#2b1449;text-align:center;font-size:17px;padding-top:6px}
+.sig{text-align:right;font-family:'Pacifico',cursive;font-size:24px;color:#ffd6ec;margin-top:12px}
+.again{
+  margin-top:14px;font:600 15px 'Fredoka',sans-serif;color:#2b1449;background:#ffd60a;border:0;
+  border-radius:999px;padding:10px 20px;cursor:pointer;display:none
+}
+.again.show{display:inline-block}
+
+/* Parade */
+#lane{position:fixed;left:0;right:0;bottom:0;height:190px;pointer-events:none;z-index:6}
+.road{position:absolute;left:0;right:0;bottom:0;height:20px;background:#251d3a;border-top:3px dashed rgba(255,255,255,.22)}
+.actor{position:absolute;left:0;visibility:hidden;will-change:transform}
+#diver{width:180px;top:0}
+#diver::before{content:"";position:absolute;inset:-25px -35px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(80,190,255,.45),rgba(80,190,255,0) 70%);z-index:-1}
+#rtw{width:240px;bottom:14px;filter:drop-shadow(0 0 14px rgba(60,140,255,.9))}
+#milow{width:118px;bottom:12px}
+.actor svg{display:block;width:100%;height:auto;overflow:visible}
+.say{position:absolute;font-weight:700;white-space:nowrap;font-size:16px;padding:3px 10px;border-radius:12px;background:#fff;color:#2b1449}
+#rtw .say{top:-22px;left:20px;color:#1f5eff}
+#milow .say{top:-24px;left:-6px}
+.bubble{position:absolute;width:10px;height:10px;border-radius:50%;border:2px solid rgba(190,235,255,.9);background:rgba(190,235,255,.15)}
+
+.fin{transform-box:fill-box;transform-origin:right center;animation:kick .45s infinite alternate ease-in-out}
+.fin2{animation-direction:alternate-reverse}
+@keyframes kick{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.diverbody{animation:float 1.4s infinite alternate ease-in-out}
+@keyframes float{to{transform:translateY(6px)}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin .25s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.bl{animation:blink .3s steps(1) infinite}
+.bl2{animation-delay:.15s}
+@keyframes blink{50%{opacity:.15}}
+.leg{transform-box:fill-box;transform-origin:center top;animation:legs .16s infinite alternate ease-in-out}
+.legb{animation-direction:alternate-reverse}
+@keyframes legs{from{transform:rotate(35deg)}to{transform:rotate(-35deg)}}
+.tail{transform-box:fill-box;transform-origin:left bottom;animation:wag .12s infinite alternate}
+@keyframes wag{from{transform:rotate(-25deg)}to{transform:rotate(20deg)}}
+.dogbody{animation:bob .16s infinite alternate}
+@keyframes bob{to{transform:translateY(-5px)}}
+.ear{transform-box:fill-box;transform-origin:top center;animation:flap .16s infinite alternate}
+@keyframes flap{to{transform:rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){#flash.on{animation:none}}
+
+/* Rosa Geburtstagskarte */
+html{background:#fce5ed}
+body{color:#70374f;background:radial-gradient(ellipse at 50% 0%,#fff9f5 0%,#fce5ed 48%,#f5c5d8 100%) fixed;padding:32px 16px 210px}
+.card{max-width:460px}
+.hb{color:#a84970;letter-spacing:1.5px;text-shadow:none;font-weight:600;font-size:clamp(25px,6.6vw,35px)}
+.name{background:linear-gradient(100deg,#a84671,#df719f,#b94e80,#a84671);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 3px 0 #fff6);}
+.age{color:#94536b;font-size:17px;margin-top:8px}
+.kicker{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 15px;color:#bb6284;font-size:11px;letter-spacing:2.6px;text-transform:uppercase}
+.kicker::before,.kicker::after{content:'';width:35px;height:1px;background:#d89ab1}
+.stage{margin:20px auto 10px;max-width:100%;isolation:isolate}
+.stage::before{content:'';position:absolute;inset:30px 8px 8px;background:radial-gradient(ellipse,#fff9f4 0%,#fff4f600 72%);z-index:-1}
+.hint{color:#a34a6c;font-size:15px;animation:none}
+.message{background:#fffaf8ee;color:#693f50;border:1px solid #fff;border-radius:26px;box-shadow:0 12px 40px #a6466c16;text-align:left;font-size:16px;line-height:1.65}
+.message.show{max-height:2800px;padding:24px 23px;margin-top:24px}
+.message strong{color:#a34a6c}
+.sig{color:#b85b80;font-size:24px}
+.poem{position:relative;margin:25px -5px 5px;padding:25px 10px 24px;text-align:center;border:1px solid #e8bfd0;border-radius:18px;background:linear-gradient(150deg,#fff8f8,#fcecf1);font-family:'Lora',Georgia,serif;color:#75435a}
+.poem .ornament{color:#bc698c;font-size:17px;letter-spacing:8px;margin-bottom:8px}
+.poem h2{font-family:'Pacifico',cursive;font-size:35px;color:#ad5078;font-weight:400;margin:0 0 17px}
+.poem p.stanza{font-size:clamp(12.5px,3.55vw,15px);line-height:1.8;margin:0 0 17px;letter-spacing:-.13px}
+.poem cite{display:block;color:#9e5574;font-size:12px;margin-top:9px;font-style:italic}
+.again{background:#fff8fa;color:#a84970;border:1px solid #dfacc0;box-shadow:0 4px 12px #a6466c10;margin-top:20px}
+.road{background:#e2a7bf;border-top-color:#fff8}
+.say{color:#9e4b70;box-shadow:0 3px 10px #9e4b7020}
+@media (max-width:390px){.message.show{padding:21px 14px}.poem{padding-inline:6px;margin-inline:0}.poem p.stanza{font-size:clamp(11px,3.5vw,14px)}}
+
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div id="flash"></div>
+
+<main class="card">
+  <div class="hb">Happy Birthday</div>
+  <div class="name">Celine</div>
+  <div class="age">Level 28 freigeschaltet 🔓</div>
+
+  <div class="stage">
+  <div id="mini">
+    <span class="wind" id="wind">💨</span>
+    <svg viewBox="0 0 120 200" aria-label="Mini Celine">
+      <defs>
+        <pattern id="streifen" width="40" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
+          <rect width="40" height="3" y="0" fill="#f28fb0"/><rect width="40" height="3" y="3" fill="#ffd166"/>
+          <rect width="40" height="3" y="6" fill="#7cc9a0"/><rect width="40" height="3" y="9" fill="#8fb8e8"/>
+          <rect width="40" height="3" y="12" fill="#e8a87c"/>
+        </pattern>
+      </defs>
+      <!-- Haare hinten, lang -->
+      <path d="M26 58 Q22 26 60 22 Q98 26 94 58 Q99 100 92 140 Q86 148 80 138 L40 138 Q34 148 28 140 Q21 100 26 58Z" fill="#6e4128"/>
+      <path d="M31 78 Q28 108 32 132 M89 78 Q92 108 88 132" stroke="#8a5534" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"/>
+      <!-- Hose & Socken -->
+      <path d="M35 146 L85 146 L92 186 L64 186 L60 164 L56 186 L28 186 Z" fill="url(#streifen)"/>
+      <ellipse cx="42" cy="189" rx="12" ry="5.5" fill="#fff" stroke="#ddd"/><ellipse cx="78" cy="189" rx="12" ry="5.5" fill="#fff" stroke="#ddd"/>
+      <!-- Arme unten -->
+      <g id="armsDown">
+        <path d="M33 106 Q25 124 30 142" stroke="#f3cdb0" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <rect x="25" y="132" width="10" height="5" rx="2" fill="#fff"/>
+        <path d="M87 106 Q95 124 90 142" stroke="#f3cdb0" stroke-width="9" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- Arme oben (Jubel) -->
+      <g id="armsUp" style="display:none">
+        <path d="M33 104 Q20 88 18 70" stroke="#f3cdb0" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <rect x="14" y="78" width="10" height="5" rx="2" fill="#fff" transform="rotate(-70 19 80)"/>
+        <path d="M87 104 Q100 88 102 70" stroke="#f3cdb0" stroke-width="9" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- T-Shirt -->
+      <path d="M34 100 Q60 92 86 100 L88 150 Q60 155 32 150 Z" fill="#fbfaf7" stroke="#e6e1d8" stroke-width="1.5"/>
+      <path d="M34 100 Q25 104 25 117 L38 118Z" fill="#fbfaf7" stroke="#e6e1d8" stroke-width="1.2"/>
+      <path d="M86 100 Q95 104 95 117 L82 118Z" fill="#fbfaf7" stroke="#e6e1d8" stroke-width="1.2"/>
+      <!-- Haare vorne über die Schultern -->
+      <path d="M31 58 C26 76 25 94 32 111 C37 123 37 130 34 139 C46 131 44 118 39 105 C34 88 38 76 39 65 Z" fill="#6e4128"/>
+      <path d="M33 76 C29 93 35 108 39 119 Q41 127 38 131" stroke="#a16a45" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+      <path d="M89 58 C95 76 96 94 89 111 C84 123 84 130 87 139 C75 131 77 118 82 105 C87 88 83 76 81 65 Z" fill="#6e4128"/>
+      <path d="M87 76 C91 93 85 108 81 119 Q79 127 82 131" stroke="#a16a45" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+      <!-- Hals & Kopf -->
+      <rect x="54" y="86" width="12" height="12" fill="#f1c9aa"/>
+      <ellipse cx="60" cy="61" rx="30.5" ry="31.5" fill="#f8dcc4"/>
+      <ellipse cx="60" cy="70" rx="24" ry="17" fill="#fde8d6" opacity=".55"/>
+      <!-- Weicher Mittelscheitel und geschwungene vordere Strähnen -->
+      <path d="M28 66 C23 44 33 22 58 22 C80 20 99 37 92 66 C89 51 84 41 74 36 C68 33 63 32 60 33 C47 34 34 49 28 66 Z" fill="#6e4128"/>
+      <path d="M60 31 C48 30 35 37 31 51 C27 65 29 77 24 88 C35 83 37 72 38 62 C39 49 47 39 60 34 Z" fill="#7c4a2d"/>
+      <path d="M60 31 C73 29 86 37 90 51 C94 65 91 77 96 88 C85 83 83 72 82 62 C81 49 73 39 60 34 Z" fill="#7c4a2d"/>
+      <path d="M55 27 C40 28 30 40 29 55 M65 27 C80 28 90 40 91 55" stroke="#a16a45" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M54 35 C42 39 34 51 34 65 M66 35 C78 39 86 51 86 65" stroke="#ad7550" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".8"/>
+      <path d="M60 23 Q58.8 28 60 32" stroke="#4a2a18" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <!-- Gesicht -->
+      <path d="M41 50.5 Q48 46.5 55 49.5 M65 49.5 Q72 46.5 79 50.5" stroke="#5a3520" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <g><ellipse cx="48" cy="62" rx="4.3" ry="5.3" fill="#3a2418"/><circle cx="49.7" cy="60" r="1.7" fill="#fff"/></g>
+      <g><ellipse cx="72" cy="62" rx="4.3" ry="5.3" fill="#3a2418"/><circle cx="73.7" cy="60" r="1.7" fill="#fff"/></g>
+      <path d="M43.6 58.6 l-2.3 -1.6 M76.4 58.6 l2.3 -1.6" stroke="#3a2418" stroke-width="1.3" stroke-linecap="round"/>
+      <ellipse cx="41" cy="73" rx="5" ry="3" fill="#ff9fa3" opacity=".5"/><ellipse cx="79" cy="73" rx="5" ry="3" fill="#ff9fa3" opacity=".5"/>
+      <g id="grin"><path d="M50 73 Q60 86 70 73 Z" fill="#8a2f3a"/><path d="M51.5 74 Q60 77.5 68.5 74 L68 75.8 Q60 79 52 75.8Z" fill="#fff"/></g>
+      <g id="puff" style="display:none">
+        <circle cx="45" cy="74" r="7" fill="#f8cdb4"/><circle cx="75" cy="74" r="7" fill="#f8cdb4"/>
+        <ellipse cx="60" cy="77" rx="3.5" ry="4" fill="#8a2f3a"/>
+      </g>
+    </svg>
+  </div>
+  <svg class="cake" id="cake" viewBox="0 0 260 245" role="button" tabindex="0" aria-label="Kerzen auspusten">
+    <ellipse cx="130" cy="228" rx="122" ry="13" fill="#e9e3f5"/>
+    <ellipse cx="130" cy="226" rx="104" ry="8" fill="#d6cdea"/>
+    <!-- untere Etage -->
+    <rect x="30" y="152" width="200" height="72" rx="12" fill="#ff7aa8"/>
+    <path d="M30 166 Q40 182 50 166 Q60 186 72 166 Q84 180 96 166 Q108 188 120 166 Q132 180 144 166 Q156 186 168 166 Q180 180 192 166 Q204 186 216 166 Q224 176 230 166 L230 162 Q230 152 220 152 L40 152 Q30 152 30 162Z" fill="#fff5fa"/>
+    <g fill="#ffd60a"><circle cx="55" cy="200" r="5"/><circle cx="95" cy="205" r="5"/><circle cx="135" cy="200" r="5"/><circle cx="175" cy="205" r="5"/><circle cx="210" cy="200" r="5"/></g>
+    <!-- obere Etage -->
+    <rect x="58" y="100" width="144" height="56" rx="10" fill="#efb3cd"/>
+    <path d="M58 112 Q66 126 75 112 Q84 130 94 112 Q104 124 114 112 Q124 132 134 112 Q144 124 154 112 Q164 130 174 112 Q184 124 194 112 Q198 118 202 112 L202 108 Q202 100 194 100 L66 100 Q58 100 58 108Z" fill="#fff"/>
+    <g>
+      <rect x="72" y="134" width="8" height="3" rx="1.5" fill="#ff4f8b" transform="rotate(30 76 135)"/>
+      <rect x="98" y="140" width="8" height="3" rx="1.5" fill="#ffd60a" transform="rotate(-20 102 141)"/>
+      <rect x="126" y="132" width="8" height="3" rx="1.5" fill="#fff" transform="rotate(50 130 133)"/>
+      <rect x="152" y="142" width="8" height="3" rx="1.5" fill="#ff4f8b" transform="rotate(-40 156 143)"/>
+      <rect x="180" y="134" width="8" height="3" rx="1.5" fill="#ffd60a" transform="rotate(15 184 135)"/>
+    </g>
+    <!-- kleine Kerzen -->
+    <rect x="72" y="70" width="9" height="32" rx="3" fill="#ffd60a"/>
+    <rect x="72" y="76" width="9" height="4" fill="#ff4f8b"/><rect x="72" y="88" width="9" height="4" fill="#ff4f8b"/>
+    <rect x="179" y="70" width="9" height="32" rx="3" fill="#ffd60a"/>
+    <rect x="179" y="76" width="9" height="4" fill="#ff4f8b"/><rect x="179" y="88" width="9" height="4" fill="#ff4f8b"/>
+    <!-- Zahlenkerzen -->
+    <text x="112" y="101" font-family="Fredoka,sans-serif" font-size="58" font-weight="700" text-anchor="middle" fill="#ff4f8b" stroke="#fff" stroke-width="4" paint-order="stroke">2</text>
+    <text x="150" y="101" font-family="Fredoka,sans-serif" font-size="58" font-weight="700" text-anchor="middle" fill="#ff4f8b" stroke="#fff" stroke-width="4" paint-order="stroke">8</text>
+    <g stroke="#3a2a2a" stroke-width="2"><line x1="76.5" y1="70" x2="76.5" y2="63"/><line x1="183.5" y1="70" x2="183.5" y2="63"/><line x1="112" y1="60" x2="112" y2="52"/><line x1="150" y1="60" x2="150" y2="52"/></g>
+    <g id="flames"></g>
+    <g id="smoke"></g>
+  </svg>
+  </div>
+  <div class="hint" id="hint">Tipp auf die Torte zum Auspusten 🎂</div>
+
+  <div class="message" id="message">
+    <p><strong>Liebe Celine,</strong></p>
+    <p>meine Geburtstagskarte kommt dieses Jahr auf unkonventionellem Weg zu dir. Aber i guess, wir zwei sind ja auch alles andere als konventionell. 😄</p>
+    <p>Mit Blaulicht im Job und jetzt auch noch dem Tauchschein hast du offiziell ein Level an Coolness erreicht, das man nicht mehr so leicht toppen kann. 🚑🤿</p>
+    <p>Aber vor allem bin ich furchtbar stolz darauf, wie du dein Leben meisterst, auch wenn es manchmal ganz schön wirr und anstrengend ist. Egal, wohin dich dein Weg noch führt: Ich bin mir sicher, es wird ein guter Weg. Und ich freu mich darauf, ihn mitzuerleben.</p>
+    <p>Ich kann mir keine Welt vorstellen, in der wir nicht Schwestern sind. 💛</p>
+    <p>Alles Liebe zum 28.!</p>
+    <div class="sig">Deine Bea ♡</div>
+    <section class="poem" lang="en" aria-labelledby="poem-title">
+      <div class="ornament" aria-hidden="true">♡ ✧ ♡</div>
+      <h2 id="poem-title">Sisters</h2>
+      <p class="stanza">Two sisters run beneath the trees<br>The same soft smile, the same skinned knees<br>One leans back while one leans in<br>Their laughter floating in the wind.</p>
+      <p class="stanza">They sit together and find the moon<br>One sees white and one sees blue<br>One is winter and one is spring<br>One likes to shout, one likes to sing.</p>
+      <p class="stanza">The same kind hands, the same kind eyes<br>The sun to her set, and sun to her rise<br>Knots and all, threaded together<br>Never undone, and always forever.</p>
+      <p class="stanza">They’ll grow and wander, bend and sway<br>On different paths will find their way<br>Two branches reaching differently<br>But sisters they will always be.</p>
+      <cite>— Jessica Urlichs</cite>
+    </section>
+  </div>
+  <button class="again" id="again">Kerzen nochmal anzünden 🔥</button>
+</main>
+
+<div id="lane">
+  <div class="road"></div>
+
+  <!-- Celine taucht -->
+  <div class="actor" id="diver">
+    <svg viewBox="0 0 180 80">
+      <g class="diverbody">
+        <g class="fin"><path d="M28 36 L2 24 L6 44 Z" fill="#ff4f8b"/></g>
+        <g class="fin fin2"><path d="M28 50 L2 44 L8 62 Z" fill="#ff4f8b"/></g>
+        <rect x="24" y="32" width="46" height="11" rx="5.5" fill="#1d2b3a"/>
+        <rect x="24" y="45" width="46" height="11" rx="5.5" fill="#24364a"/>
+        <rect x="58" y="14" width="62" height="16" rx="8" fill="#ffcc33" stroke="#c99a00" stroke-width="2"/>
+        <rect x="58" y="28" width="68" height="28" rx="14" fill="#1d2b3a"/>
+        <rect x="76" y="28" width="7" height="28" fill="#ff4f8b"/>
+        <rect x="114" y="44" width="44" height="9" rx="4.5" fill="#24364a"/>
+        <circle cx="160" cy="48" r="5" fill="#f3c9a8"/>
+        <path d="M134 22 Q106 10 80 22 Q92 26 86 34 Q108 32 132 42Z" fill="#6e4128"/>
+        <circle cx="142" cy="34" r="18" fill="#f8dcc4"/>
+        <path d="M124 32 Q130 12 150 16 Q162 20 160 28 Q146 20 126 40Z" fill="#6e4128"/>
+        <ellipse cx="139" cy="44" rx="4" ry="2.4" fill="#ff9fa3" opacity=".6"/>
+        <rect x="140" y="24" width="21" height="13" rx="5" fill="#7fd6ff" stroke="#ff4f8b" stroke-width="3"/>
+        <circle cx="149" cy="30" r="1.8" fill="#1d2b3a"/><circle cx="155" cy="30" r="1.8" fill="#1d2b3a"/>
+        <circle cx="156" cy="44" r="4" fill="#333"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Celine im RTW -->
+  <div class="actor" id="rtw">
+    <span class="say">TATÜTATA!</span>
+    <svg viewBox="0 0 240 112">
+      <rect x="84" y="10" width="18" height="9" rx="3" fill="#2f7bff" class="bl"/>
+      <rect x="206" y="10" width="18" height="9" rx="3" fill="#2f7bff" class="bl bl2"/>
+      <rect x="44" y="34" width="16" height="8" rx="3" fill="#2f7bff" class="bl bl2"/>
+      <rect x="74" y="18" width="156" height="72" rx="7" fill="#fff" stroke="#c9cde0" stroke-width="2"/>
+      <path d="M74 42 L38 44 Q24 46 20 60 L16 90 L74 90 Z" fill="#fff" stroke="#c9cde0" stroke-width="2"/>
+      <path d="M70 48 L42 49 Q32 50 29 62 L70 62Z" fill="#9fd8ff"/>
+      <path d="M45 52 Q54 42 64 52 L66 62 L60 62 L60 55 Z" fill="#6e4128"/>
+      <circle cx="53" cy="56" r="9.5" fill="#f8dcc4"/>
+      <path d="M43.5 56 Q52 42 63 53 Q55 49 47 58 L46 62 L42 62Z" fill="#6e4128"/>
+      <circle cx="49" cy="56" r="1.6" fill="#3a2418"/>
+      <path d="M45 60 Q48 64 51 60Z" fill="#8a2f3a"/>
+      <rect x="16" y="68" width="214" height="8" fill="#ff3b30"/>
+      <rect x="16" y="76" width="214" height="6" fill="#ffd60a"/>
+      <rect x="145" y="28" width="22" height="7" fill="#2f7bff"/><rect x="152.5" y="20.5" width="7" height="22" fill="#2f7bff"/>
+      <text x="152" y="60" font-family="Fredoka,sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#ff3b30">RETTUNGSDIENST</text>
+      <rect x="10" y="80" width="10" height="5" rx="2" fill="#ffe08a"/>
+      <g class="wheel"><circle cx="52" cy="92" r="14" fill="#222"/><circle cx="52" cy="92" r="6" fill="#bbb"/><rect x="50.5" y="80" width="3" height="24" fill="#555"/></g>
+      <g class="wheel"><circle cx="190" cy="92" r="14" fill="#222"/><circle cx="190" cy="92" r="6" fill="#bbb"/><rect x="188.5" y="80" width="3" height="24" fill="#555"/></g>
+    </svg>
+  </div>
+
+  <!-- Milow -->
+  <div class="actor" id="milow">
+    <span class="say">Wuff! 🐾</span>
+    <svg viewBox="0 0 130 90">
+      <g class="dogbody">
+        <g class="tail"><circle cx="108" cy="30" r="9" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/><circle cx="116" cy="22" r="8" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/><circle cx="120" cy="32" r="7" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/><circle cx="111" cy="31" r="8" fill="#fff"/><circle cx="117" cy="25" r="6" fill="#fff"/></g>
+        <g class="leg "><rect x="86" y="56" width="10" height="20" rx="5" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/></g><g class="leg legb"><rect x="96" y="56" width="10" height="20" rx="5" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/></g>
+        <ellipse cx="74" cy="50" rx="34" ry="18" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/><circle cx="52" cy="36" r="9" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/><circle cx="66" cy="33" r="9" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/><circle cx="80" cy="33" r="9" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/><circle cx="93" cy="37" r="9" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/><circle cx="103" cy="46" r="8" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/><circle cx="100" cy="58" r="8" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/><circle cx="24" cy="45" r="10" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/><circle cx="40" cy="48" r="11" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/><circle cx="32" cy="54" r="9" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/><circle cx="32" cy="29" r="17" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/><ellipse cx="74" cy="50" rx="34" ry="18" fill="#fff" /><circle cx="52" cy="36" r="9" fill="#fff" /><circle cx="66" cy="33" r="9" fill="#fff" /><circle cx="80" cy="33" r="9" fill="#fff" /><circle cx="93" cy="37" r="9" fill="#fff" /><circle cx="103" cy="46" r="8" fill="#fff" /><circle cx="100" cy="58" r="8" fill="#fff" /><circle cx="24" cy="45" r="10" fill="#fff" /><circle cx="40" cy="48" r="11" fill="#fff" /><circle cx="32" cy="54" r="9" fill="#fff" /><circle cx="32" cy="29" r="17" fill="#fff" />
+        <g class="leg legb"><rect x="42" y="56" width="10" height="20" rx="5" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/></g><g class="leg "><rect x="54" y="56" width="10" height="20" rx="5" fill="#fff" stroke="#d6c3cc" stroke-width="2.4"/></g>
+        
+        <path d="M30 46 Q40 50 50 46 L52 58 Q41 63 31 58Z" fill="#1d1d1d"/>
+        <circle cx="41" cy="55" r="2" fill="#9a9a9a"/>
+        <path d="M17 22 L18 5 L30 15Z" fill="#1d1d1d"/><path d="M34 15 L45 4 L47 22Z" fill="#1d1d1d"/>
+        <path d="M21 17 L21.5 10 L26 15Z" fill="#6b4a4a"/><path d="M38 15 L43 10 L43.5 17Z" fill="#6b4a4a"/>
+        <circle cx="32" cy="29" r="16" fill="#fff"/>
+        <ellipse cx="23" cy="20.5" rx="8.2" ry="11" transform="rotate(-14 23 20.5)" fill="#1d1d1d"/>
+        <ellipse cx="41" cy="20.5" rx="8.2" ry="11" transform="rotate(14 41 20.5)" fill="#1d1d1d"/>
+        <circle cx="25" cy="25" r="3.4" fill="#4a3a34"/><circle cx="39" cy="25" r="3.4" fill="#4a3a34"/>
+        <circle cx="25" cy="25" r="2.3" fill="#120c0a"/><circle cx="39" cy="25" r="2.3" fill="#120c0a"/>
+        <circle cx="25.9" cy="24" r=".9" fill="#fff"/><circle cx="39.9" cy="24" r=".9" fill="#fff"/>
+        <ellipse cx="32" cy="36" rx="7.5" ry="5.5" fill="#fff"/>
+        <ellipse cx="32" cy="33" rx="3.2" ry="2.3" fill="#111"/>
+        <path d="M26.5 37.5 Q32 44.5 37.5 37.5Z" fill="#7a2a36"/>
+        <ellipse cx="32" cy="42" rx="3.2" ry="4.6" fill="#ff6f91"/>
+        <path d="M32 39 L32 45" stroke="#e24f74" stroke-width=".8"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<script>
+/* ---------- Konfetti ---------- */
+const cv=document.getElementById('confetti'),ctx=cv.getContext('2d');
+const colors=['#e87aa4','#f9bad0','#fffaf5','#c85a8d','#f4c679','#d8b1e6'];
+let P=[],dpr=Math.min(window.devicePixelRatio||1,2),W,H;
+function resize(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+resize();addEventListener('resize',resize);
+function add(x,y,vx,vy){
+  P.push({x,y,vx,vy,w:5+Math.random()*6,h:8+Math.random()*9,r:Math.random()*6,vr:(Math.random()-.5)*.35,
+    c:colors[Math.random()*colors.length|0],round:Math.random()<.25,t:Math.random()*6});
+}
+function burst(x,y,n,spread,angle,speed){
+  for(let i=0;i<n;i++){
+    const a=angle+(Math.random()-.5)*spread,s=speed*(.5+Math.random()*.7);
+    add(x,y,Math.cos(a)*s,Math.sin(a)*s);
+  }
+}
+function cannons(n){
+  burst(0,H,n,0.9,-Math.PI/3,17);
+  burst(W,H,n,0.9,-Math.PI*2/3,17);
+}
+let ambient=0.12;
+(function loop(){
+  ctx.clearRect(0,0,W,H);
+  if(Math.random()<ambient) add(Math.random()*W,-15,(Math.random()-.5)*1,1+Math.random()*1.5);
+  for(const p of P){
+    p.t+=.05;p.vy+=.12;p.vx*=.985;p.vy=Math.min(p.vy,3.2);
+    p.x+=p.vx+Math.sin(p.t)*.6;p.y+=p.vy;p.r+=p.vr;
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;
+    if(p.round){ctx.beginPath();ctx.arc(0,0,p.w/2,0,7);ctx.fill()}
+    else ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.t*2)));
+    ctx.restore();
+  }
+  P=P.filter(p=>p.y<H+30&&p.x>-60&&p.x<W+60);
+  requestAnimationFrame(loop);
+})();
+setTimeout(()=>cannons(90),400);
+
+/* ---------- Kerzen ---------- */
+const NS='http://www.w3.org/2000/svg';
+const wicks=[[76.5,63],[183.5,63],[112,52],[150,52]];
+const fg=document.getElementById('flames'),sg=document.getElementById('smoke');
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+wicks.forEach(([x,y])=>{
+  el('circle',{cx:x,cy:y-9,r:18,fill:'#ffd60a',class:'glow'},fg);
+  const g=el('g',{class:'flame'},fg);
+  el('ellipse',{cx:x,cy:y-10,rx:6.5,ry:11,fill:'#ff9f1c'},g);
+  el('ellipse',{cx:x,cy:y-7,rx:3.2,ry:6,fill:'#fff3b0'},g);
+});
+const cake=document.getElementById('cake'),hint=document.getElementById('hint'),
+      msg=document.getElementById('message'),again=document.getElementById('again');
+let lit=true,ac=null;
+
+const mini=document.getElementById('mini'),$=id=>document.getElementById(id);
+function face(p){$('puff').style.display=p?'':'none';$('grin').style.display=p?'none':''}
+function arms(up){$('armsUp').style.display=up?'':'none';$('armsDown').style.display=up?'none':''}
+let busy=false;
+function blow(){
+  if(!lit||busy)return;busy=true;
+  audio();
+  mini.classList.remove('cheer');face(true);mini.classList.add('blow');
+  setTimeout(()=>{
+    mini.classList.remove('blow');face(false);arms(true);
+    void mini.offsetWidth;mini.classList.add('cheer');
+    setTimeout(()=>{arms(false);mini.classList.remove('cheer');busy=false},1700);
+    blowOut();
+  },650);
+}
+function blowOut(){
+  lit=false;
+  cake.classList.add('out');
+  wicks.forEach(([x,y])=>{
+    for(let i=0;i<4;i++){
+      const c=el('circle',{cx:x,cy:y-4,r:4+i,fill:'rgba(220,220,235,.55)'},sg);
+      c.animate([{transform:'translate(0,0)',opacity:.8},{transform:`translate(${(Math.random()-.5)*20}px,-${40+i*12}px)`,opacity:0}],
+        {duration:1400+i*250,delay:i*120,easing:'ease-out',fill:'forwards'}).finished.then(()=>c.remove());
+    }
+  });
+  hint.textContent='🎉 Alles Gute zum Geburtstag! 🎉';
+  const r=cake.getBoundingClientRect();
+  burst(r.left+r.width/2,r.top+r.height*.3,140,Math.PI*1.2,-Math.PI/2,15);
+  cannons(140);ambient=.55;setTimeout(()=>ambient=.12,6000);
+  setTimeout(()=>{msg.classList.add('show');again.classList.add('show')},700);
+  song();
+}
+cake.addEventListener('click',blow);
+cake.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blow()}});
+again.addEventListener('click',()=>{lit=true;cake.classList.remove('out');hint.textContent='Und nochmal pusten! 🎂';});
+
+/* ---------- Musik (nur nach Antippen) ---------- */
+function audio(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
+function tone(f,t,d,vol,type){
+  const o=ac.createOscillator(),g=ac.createGain();o.type=type||'triangle';o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d*.95);
+  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);
+}
+function song(){
+  if(!audio())return;
+  const G=392,A=440,B=494,C=523,D=587,E=659,F=698,G2=784,b=.4;
+  const s=[[G,.75],[G,.25],[A,1],[G,1],[C,1],[B,2],[G,.75],[G,.25],[A,1],[G,1],[D,1],[C,2],
+           [G,.75],[G,.25],[G2,1],[E,1],[C,1],[B,1],[A,2],[F,.75],[F,.25],[E,1],[C,1],[D,1],[C,2.5]];
+  let t=ac.currentTime+.15;s.forEach(([f,d])=>{tone(f,t,d*b,.16);t+=d*b});
+}
+function siren(){
+  if(!ac||ac.state!=='running')return;
+  let t=ac.currentTime;for(let i=0;i<4;i++){tone(440,t,.32,.05,'square');tone(587,t+.33,.32,.05,'square');t+=.66}
+}
+
+/* ---------- Parade ---------- */
+const lane=document.getElementById('lane'),diver=document.getElementById('diver'),
+      rtw=document.getElementById('rtw'),milow=document.getElementById('milow'),flash=document.getElementById('flash');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function cross(node,from,to,dur){
+  node.style.visibility='visible';
+  const a=node.animate([{transform:`translateX(${from}px)`},{transform:`translateX(${to}px)`}],{duration:dur,easing:'linear'});
+  return a.finished.then(()=>{node.style.visibility='hidden'});
+}
+function bubble(){
+  const r=diver.getBoundingClientRect(),L=lane.getBoundingClientRect();
+  const b=document.createElement('div');b.className='bubble';
+  const s=6+Math.random()*8;b.style.width=b.style.height=s+'px';
+  b.style.left=(r.left+r.width*.87)+'px';b.style.top=(r.top-L.top+r.height*.45)+'px';
+  lane.appendChild(b);
+  b.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${(Math.random()-.5)*30}px,-${90+Math.random()*60}px)`,opacity:0}],
+    {duration:1800,easing:'ease-out',fill:'forwards'}).finished.then(()=>b.remove());
+}
+async function parade(){
+  const w=innerWidth;
+  const iv=setInterval(bubble,200);
+  await cross(diver,-220,w+40,Math.max(5500,w*6.5));
+  clearInterval(iv);
+  await sleep(700);
+  flash.classList.add('on');siren();
+  const car=cross(rtw,w+40,-280,Math.max(2200,w*2.6));
+  await sleep(800);
+  const dog=cross(milow,w+40,-160,Math.max(2600,w*3.2));
+  await car;flash.classList.remove('on');
+  await dog;
+  await sleep(2500);
+  parade();
+}
+setTimeout(parade,1200);
+</script>
+</body>
+</html>
